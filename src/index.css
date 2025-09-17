@@ -1,14 +1,20 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --bg: hsl(220 10% 15%);
-  --accent: hsl(160 90% 50%);
-  --primary: hsl(220 90% 50%);
-  --surface: hsl(220 10% 20%);
-  --text-primary: hsl(0 0% 95%);
-  --text-secondary: hsl(0 0% 75%);
+  --bg: hsl(240 15% 8%);
+  --bg-secondary: hsl(240 12% 12%);
+  --accent: hsl(177 100% 50%);
+  --accent-secondary: hsl(280 100% 60%);
+  --primary: hsl(260 100% 65%);
+  --surface: hsl(240 10% 15%);
+  --surface-elevated: hsl(240 12% 18%);
+  --text-primary: hsl(0 0% 98%);
+  --text-secondary: hsl(0 0% 80%);
+  --text-muted: hsl(0 0% 60%);
 }
 
 * {
@@ -18,30 +24,209 @@
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
-  background-color: var(--bg);
+  font-family: 'Rajdhani', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+  background: 
+    radial-gradient(ellipse at top, hsl(240 15% 12%) 0%, hsl(240 15% 8%) 50%),
+    linear-gradient(135deg, hsl(240 15% 8%) 0%, hsl(260 15% 10%) 100%);
+  background-attachment: fixed;
   color: var(--text-primary);
-  line-height: 1.5;
+  line-height: 1.6;
+  font-weight: 400;
+  overflow-x: hidden;
 }
 
+/* Cyberpunk grid background */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(177, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(177, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Scrollbar styling */
 .custom-scrollbar {
   scrollbar-width: thin;
-  scrollbar-color: hsl(220 10% 30%) hsl(220 10% 15%);
+  scrollbar-color: hsl(177 100% 50% / 0.3) hsl(240 15% 8%);
 }
 
 .custom-scrollbar::-webkit-scrollbar {
-  width: 6px;
+  width: 8px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-track {
-  background: hsl(220 10% 15%);
+  background: hsl(240 15% 8%);
+  border-radius: 4px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: hsl(220 10% 30%);
-  border-radius: 3px;
+  background: linear-gradient(180deg, hsl(177 100% 50% / 0.6), hsl(280 100% 60% / 0.4));
+  border-radius: 4px;
+  border: 1px solid hsl(177 100% 50% / 0.2);
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: hsl(220 10% 40%);
+  background: linear-gradient(180deg, hsl(177 100% 50% / 0.8), hsl(280 100% 60% / 0.6));
+  box-shadow: 0 0 10px hsl(177 100% 50% / 0.4);
+}
+
+/* Neon text effects */
+.neon-text {
+  text-shadow: 
+    0 0 5px currentColor,
+    0 0 10px currentColor,
+    0 0 15px currentColor,
+    0 0 20px currentColor;
+}
+
+.neon-text-cyan {
+  color: hsl(177 100% 50%);
+  text-shadow: 
+    0 0 5px hsl(177 100% 50%),
+    0 0 10px hsl(177 100% 50%),
+    0 0 15px hsl(177 100% 50%),
+    0 0 20px hsl(177 100% 50%);
+}
+
+.neon-text-purple {
+  color: hsl(280 100% 60%);
+  text-shadow: 
+    0 0 5px hsl(280 100% 60%),
+    0 0 10px hsl(280 100% 60%),
+    0 0 15px hsl(280 100% 60%),
+    0 0 20px hsl(280 100% 60%);
+}
+
+/* Glass morphism effect */
+.glass-effect {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Holographic border effect */
+.holographic-border {
+  border: 1px solid transparent;
+  background: linear-gradient(45deg, hsl(177 100% 50% / 0.3), hsl(280 100% 60% / 0.3), hsl(320 100% 60% / 0.3)) border-box;
+  border-radius: 12px;
+  position: relative;
+}
+
+.holographic-border::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  background: linear-gradient(45deg, hsl(177 100% 50%), hsl(280 100% 60%), hsl(320 100% 60%));
+  border-radius: inherit;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+/* Cyberpunk button styles */
+.cyber-button {
+  position: relative;
+  background: linear-gradient(135deg, hsl(177 100% 50% / 0.1), hsl(280 100% 60% / 0.1));
+  border: 1px solid hsl(177 100% 50% / 0.3);
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.cyber-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, hsl(177 100% 50% / 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.cyber-button:hover::before {
+  left: 100%;
+}
+
+.cyber-button:hover {
+  border-color: hsl(177 100% 50% / 0.6);
+  box-shadow: 
+    0 0 20px hsl(177 100% 50% / 0.3),
+    inset 0 0 20px hsl(177 100% 50% / 0.1);
+  transform: translateY(-2px);
+}
+
+/* Data visualization glow effects */
+.data-glow-green {
+  box-shadow: 0 0 20px hsl(140 100% 50% / 0.3);
+}
+
+.data-glow-red {
+  box-shadow: 0 0 20px hsl(0 100% 60% / 0.3);
+}
+
+.data-glow-yellow {
+  box-shadow: 0 0 20px hsl(45 100% 55% / 0.3);
+}
+
+/* Animated background elements */
+@keyframes float-particles {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33% { transform: translateY(-10px) rotate(120deg); }
+  66% { transform: translateY(5px) rotate(240deg); }
+}
+
+.floating-particles {
+  position: fixed;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.floating-particles::before,
+.floating-particles::after {
+  content: '';
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: hsl(177 100% 50%);
+  border-radius: 50%;
+  animation: float-particles 8s infinite ease-in-out;
+  box-shadow: 0 0 10px hsl(177 100% 50%);
+}
+
+.floating-particles::after {
+  animation-delay: 4s;
+  background: hsl(280 100% 60%);
+  box-shadow: 0 0 10px hsl(280 100% 60%);
+}
+
+/* Selection styling */
+::selection {
+  background: hsl(177 100% 50% / 0.3);
+  color: hsl(0 0% 100%);
+}
+
+/* Focus styles */
+*:focus {
+  outline: 2px solid hsl(177 100% 50% / 0.6);
+  outline-offset: 2px;
+}
+
+/* Loading spinner */
+.cyber-spinner {
+  border: 2px solid hsl(177 100% 50% / 0.2);
+  border-top: 2px solid hsl(177 100% 50%);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
